@@ -1,3 +1,4 @@
+import cors from "cors";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,6 +14,11 @@ import { notFound, errorHandler } from "./middleware/errorHandler.js";
 
 const production = process.env.NODE_ENV === "production";
 const app = express();
+
+app.use(cors({
+  origin: process.env.CLIENT_URL || "http://localhost:5173",
+  credentials: true,
+}));
 
 app.disable("x-powered-by");
 // How many proxies are in front of the app; decides which address the login limiter sees
