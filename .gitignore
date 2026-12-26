@@ -1,0 +1,17 @@
+# dependencies and builds
+node_modules/
+dist/
+
+# secrets: never commit these
+.env
+.env.*
+!.env.example
+
+# database backups contain your review text
+backups/
+
+# logs and editor files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
