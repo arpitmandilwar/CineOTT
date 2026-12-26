@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL || "/api";
+const API_URL = "/api";
 let csrfToken = ""; // kept in memory only, never in localStorage
 
 export const setCsrfToken = (token) => (csrfToken = token);
@@ -14,7 +14,7 @@ async function request(path, { signal, method = "GET", data } = {}) {
     response = await fetch(`${API_URL}${path}`, {
       method,
       headers,
-      credentials: "include",
+      credentials: "same-origin",
       body: data ? JSON.stringify(data) : undefined,
       signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
     });
